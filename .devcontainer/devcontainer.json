@@ -1,0 +1,27 @@
+{
+  "name": "Azure beheer - KLANTNAAM",
+  "image": "ghcr.io/jackykornet/azure-devpod:latest",
+  "remoteUser": "vscode",
+
+  "mounts": [
+    "source=azure-cli-KLANTNAAM,target=/home/vscode/.azure,type=volume"
+  ],
+
+  "containerEnv": {
+    "AZURE_CONFIG_DIR": "/home/vscode/.azure",
+    "AZURE_CORE_COLLECT_TELEMETRY": "false",
+    "AZURE_TENANT_ID": "00000000-0000-0000-0000-000000000000"
+  },
+
+  "postStartCommand": "azure-post-create",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.azurecli",
+        "ms-azuretools.vscode-bicep",
+        "ms-azuretools.vscode-azureresourcegroups"
+      ]
+    }
+  }
+}
